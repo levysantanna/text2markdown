@@ -1,0 +1,81 @@
+TODO List - Text2Markdown Project
+
+High Priority:
+1. Complete comprehensive testing
+   - Unit tests for all components
+   - Integration tests for file monitoring
+   - Performance testing with large files
+   - Cross-platform compatibility testing
+
+2. Finish documentation
+   - User manual
+   - API documentation
+   - Installation guide
+   - Troubleshooting guide
+
+3. Set up CI/CD pipeline
+   - GitHub Actions workflow
+   - Automated testing
+   - Code quality checks
+   - Automated releases
+
+Medium Priority:
+4. Add more AI models
+   - Specialized models for technical documentation
+   - Models for creative writing
+   - Models for academic papers
+   - Custom fine-tuned models
+
+5. Implement search functionality
+   - Full-text search across all documents
+   - Search result highlighting
+   - Advanced search filters
+   - Search history
+
+6. Add plugin system
+   - Custom converter plugins
+   - Template plugins
+   - Output format plugins
+   - Integration plugins
+
+Low Priority:
+7. Add collaborative features
+   - Real-time collaborative editing
+   - Version control integration
+   - Comment system
+   - Change tracking
+
+8. Improve UI/UX
+   - Better file tree visualization
+   - Drag and drop support
+   - Keyboard shortcuts
+   - Custom themes
+
+9. Add export options
+   - PDF export
+   - Word document export
+   - LaTeX export
+   - EPUB export
+
+Completed:
+- Core text to markdown conversion
+- AI enhancement system
+- File monitoring with inotify
+- HTML generation
+- Qt desktop interface
+- Menu generation
+- Configuration system
+- Logging system
+
+Notes:
+- Focus on stability and reliability first
+- User feedback is crucial for prioritization
+- Performance optimization should be ongoing
+- Security considerations for file monitoring
+- Accessibility features for UI components
+
+Deadlines:
+- Testing completion: 2024-01-31
+- Documentation completion: 2024-02-15
+- Beta release: 2024-03-01
+- Production release: 2024-04-01

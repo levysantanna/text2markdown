@@ -1,0 +1,50 @@
+Project Notes - Text2Markdown Development
+
+Project Overview:
+Text2Markdown is an AI-powered system that converts plain text files to markdown format with real-time synchronization.
+
+Key Features:
+* AI Enhancement: Uses lightweight models to improve text formatting and structure
+* Real-time Sync: Monitors file changes using inotify and updates automatically
+* Multi-platform: Qt interface for KDE and HTML output for web browsers
+* Menu Generation: Creates navigation menus for easy browsing
+
+Technical Architecture:
+The system consists of several components:
+1. Text Converter: Core AI-powered conversion engine
+2. File Monitor: Real-time file system monitoring
+3. HTML Generator: Creates web-ready HTML files
+4. Menu Generator: Builds navigation menus
+5. Qt Interface: Desktop application for browsing
+
+Development Status:
+- Core conversion engine: COMPLETE
+- File monitoring system: COMPLETE
+- HTML generation: COMPLETE
+- Menu generation: COMPLETE
+- Qt interface: COMPLETE
+- Documentation: IN PROGRESS
+
+Next Steps:
+1. Add more AI models for different content types
+2. Implement search functionality
+3. Add support for more input formats
+4. Create plugin system for custom converters
+5. Add collaborative editing features
+
+Dependencies:
+- Python 3.8+
+- PyQt6 for desktop interface
+- Transformers for AI models
+- Watchdog for file monitoring
+- Markdown for HTML generation
+
+Testing:
+The system has been tested with various text file types including:
+- Documentation files
+- Meeting minutes
+- Code documentation
+- Project notes
+- Todo lists
+
+All tests show successful conversion with AI enhancement improving readability and structure.

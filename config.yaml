@@ -1,0 +1,80 @@
+# Text2Markdown Configuration
+# This file configures the AI-powered text to markdown conversion system
+
+# AI Model Configuration
+ai:
+  # Lightweight model for text enhancement
+  model_name: "microsoft/DialoGPT-small"
+  max_length: 512
+  temperature: 0.7
+  use_gpu: false
+  batch_size: 1
+
+# File Monitoring Configuration
+file_monitor:
+  # Paths to watch for changes (will be set by command line)
+  watch_paths: []
+  
+  # File patterns to monitor
+  file_patterns:
+    - "*.txt"
+  
+  # File patterns to ignore
+  ignore_patterns:
+    - "*.tmp"
+    - "*.swp"
+    - "*.bak"
+    - "__pycache__/*"
+    - ".git/*"
+    - "*.pyc"
+    - ".DS_Store"
+    - "Thumbs.db"
+  
+  # Debouncing delay in seconds
+  debounce_delay: 1.0
+  
+  # Recursive monitoring
+  recursive: true
+  
+  # Maximum depth for recursive monitoring
+  max_depth: 10
+
+# Output Configuration
+output:
+  # Directory for markdown files
+  markdown_dir: "markdown"
+  
+  # Directory for HTML files
+  html_dir: "html"
+  
+  # Generate HTML files
+  create_html: true
+  
+  # Generate navigation menu
+  create_menu: true
+  
+  # Menu filename
+  menu_filename: "index.md"
+  
+  # HTML template to use
+  html_template: "default"
+
+# User Interface Configuration
+ui:
+  # Theme (light/dark)
+  theme: "light"
+  
+  # Font size
+  font_size: 12
+  
+  # Window dimensions
+  window_width: 1200
+  window_height: 800
+  
+  # Auto-refresh
+  auto_refresh: true
+  refresh_interval: 5
+
+# Logging Configuration
+log_level: "INFO"
+log_file: "text2markdown.log"

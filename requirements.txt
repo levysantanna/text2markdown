@@ -1,0 +1,30 @@
+# Core dependencies
+watchdog>=3.0.0
+pyyaml>=6.0
+pathlib2>=2.3.7
+
+# AI/ML dependencies for text processing
+transformers>=4.30.0
+torch>=2.0.0
+sentencepiece>=0.1.99
+
+# Qt dependencies for KDE interface
+PyQt6>=6.5.0
+PyQt6-WebEngine>=6.5.0
+
+# Markdown processing
+markdown>=3.4.0
+jinja2>=3.1.0
+
+# File monitoring and system utilities
+inotify-tools>=0.1.0
+psutil>=5.9.0
+
+# Development and testing
+pytest>=7.0.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Optional: For better text processing
+nltk>=3.8.1
+spacy>=3.5.0

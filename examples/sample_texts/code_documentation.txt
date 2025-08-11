@@ -1,0 +1,126 @@
+Code Documentation - Text2Markdown Core Components
+
+File: text2markdown/core/converter.py
+Purpose: AI-powered text to markdown conversion
+
+Class: TextToMarkdownConverter
+Description: Main converter class that handles text to markdown conversion with AI enhancement.
+
+Methods:
+1. convert_text(text, filename)
+   - Converts plain text to markdown
+   - Applies AI enhancement if available
+   - Returns ConversionResult object
+
+2. convert_file(input_path, output_path)
+   - Converts a text file to markdown file
+   - Handles file I/O operations
+   - Returns ConversionResult object
+
+3. batch_convert(input_files, output_dir)
+   - Converts multiple text files
+   - Returns list of ConversionResult objects
+
+Dependencies:
+- transformers: For AI model loading and inference
+- torch: For tensor operations
+- markdown: For basic markdown processing
+
+Configuration:
+- model_name: AI model to use (default: microsoft/DialoGPT-small)
+- max_length: Maximum sequence length for AI processing
+- temperature: Sampling temperature for AI generation
+- use_gpu: Whether to use GPU acceleration
+
+File: text2markdown/core/file_monitor.py
+Purpose: Real-time file system monitoring
+
+Class: FileMonitor
+Description: Monitors file system changes using inotify and triggers conversions.
+
+Methods:
+1. start()
+   - Starts file monitoring
+   - Sets up inotify watches
+
+2. stop()
+   - Stops file monitoring
+   - Cleans up resources
+
+3. add_watch(path)
+   - Adds a new path to monitor
+
+Dependencies:
+- watchdog: For file system monitoring
+- inotify-tools: For Linux file system events
+
+Configuration:
+- watch_paths: Directories to monitor
+- file_patterns: File types to watch
+- ignore_patterns: Files to ignore
+- debounce_delay: Delay to prevent excessive processing
+
+File: text2markdown/utils/html_generator.py
+Purpose: HTML generation from markdown
+
+Class: HTMLGenerator
+Description: Converts markdown files to HTML with customizable templates.
+
+Methods:
+1. generate_html_from_markdown(content, title, template)
+   - Converts markdown content to HTML
+   - Applies template styling
+
+2. generate_html_file(markdown_file, output_file, template)
+   - Converts markdown file to HTML file
+
+3. batch_generate_html(markdown_dir, html_dir, template)
+   - Converts all markdown files in directory
+
+Dependencies:
+- markdown: For markdown to HTML conversion
+- jinja2: For template rendering
+
+Templates:
+- default: Full-featured template with navigation
+- minimal: Simple template for basic styling
+
+File: text2markdown/ui/qt_interface.py
+Purpose: Qt-based markdown viewer
+
+Class: MarkdownViewer
+Description: Desktop application for viewing markdown files.
+
+Features:
+- File tree navigation
+- Tabbed document viewing
+- Web engine rendering
+- Theme support (light/dark)
+
+Dependencies:
+- PyQt6: For GUI framework
+- PyQt6-WebEngine: For HTML rendering
+
+Configuration:
+- theme: Visual theme (light/dark)
+- window_width/height: Window dimensions
+- font_size: Text size
+- auto_refresh: Automatic refresh interval
+
+Usage Examples:
+
+Basic conversion:
+converter = TextToMarkdownConverter(config)
+result = converter.convert_file("input.txt", "output.md")
+
+File monitoring:
+monitor = FileMonitor(config, callback)
+monitor.start()
+
+HTML generation:
+generator = HTMLGenerator(config)
+generator.generate_html_file("input.md", "output.html")
+
+Qt viewer:
+viewer = MarkdownViewer(config, "markdown_dir")
+viewer.show()

@@ -1,0 +1,162 @@
+# File Hook Configuration Example
+# This file demonstrates various configuration options for file modification hooks
+
+# Paths to watch for file changes
+watch_paths:
+  - "/home/user/projects"
+  - "/var/log"
+  - "/etc/config"
+
+# File patterns to monitor (glob patterns)
+file_patterns:
+  - "*.py"           # Python files
+  - "*.js"           # JavaScript files
+  - "*.ts"           # TypeScript files
+  - "*.md"           # Markdown files
+  - "*.txt"          # Text files
+  - "*.log"          # Log files
+  - "*.conf"         # Configuration files
+  - "*.yaml"         # YAML files
+  - "*.json"         # JSON files
+
+# File patterns to ignore
+ignore_patterns:
+  - "*.tmp"          # Temporary files
+  - "*.swp"          # Vim swap files
+  - "*.bak"          # Backup files
+  - "__pycache__/*"  # Python cache directories
+  - "node_modules/*" # Node.js dependencies
+  - ".git/*"         # Git repository files
+  - "*.pyc"          # Python compiled files
+  - ".DS_Store"      # macOS system files
+  - "Thumbs.db"      # Windows thumbnail files
+
+# Debouncing delay in seconds (prevents excessive executions)
+debounce_delay: 1.0
+
+# Batch processing delay in seconds (groups multiple changes)
+batch_delay: 2.0
+
+# Maximum number of files to track in memory
+max_files: 1000
+
+# Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+log_level: "INFO"
+
+# Security settings
+security:
+  # Check file permissions
+  validate_permissions: true
+  
+  # Don't follow symlinks
+  follow_symlinks: false
+  
+  # Allowed file owners (empty for any)
+  allowed_owners: []
+  
+  # Allowed file groups (empty for any)
+  allowed_groups: []
+
+# Performance settings
+performance:
+  # Use recursive monitoring
+  recursive: true
+  
+  # Maximum depth for recursive monitoring
+  max_depth: 10
+  
+  # Buffer size for file events
+  buffer_size: 1024
+  
+  # Polling interval (for systems without inotify)
+  polling_interval: 1.0
+
+# Hook actions (custom actions to execute)
+actions:
+  # Development workflow actions
+  development:
+    - name: "compile_typescript"
+      command: "tsc"
+      files: ["*.ts"]
+      working_dir: "."
+    
+    - name: "run_tests"
+      command: "python -m pytest"
+      files: ["*.py"]
+      working_dir: "."
+    
+    - name: "format_code"
+      command: "black"
+      files: ["*.py"]
+      working_dir: "."
+  
+  # System administration actions
+  system:
+    - name: "backup_config"
+      command: "./backup.sh"
+      files: ["*.conf", "*.yaml"]
+      working_dir: "/etc"
+    
+    - name: "restart_service"
+      command: "systemctl restart myapp"
+      files: ["myapp.conf"]
+      working_dir: "/etc/myapp"
+  
+  # Security monitoring actions
+  security:
+    - name: "alert_unauthorized"
+      command: "./alert.sh"
+      files: ["/etc/passwd", "/etc/shadow"]
+      working_dir: "/"
+      description: "Alert on sensitive file changes"
+
+# Notification settings
+notifications:
+  # Email notifications
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    recipients: ["admin@company.com"]
+  
+  # Slack notifications
+  slack:
+    enabled: false
+    webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+    channel: "#alerts"
+  
+  # Discord notifications
+  discord:
+    enabled: false
+    webhook_url: "https://discord.com/api/webhooks/YOUR/WEBHOOK/URL"
+    username: "File Hook Bot"
+
+# Database settings (for logging events)
+database:
+  enabled: false
+  type: "sqlite"  # sqlite, postgresql, mysql
+  connection_string: "file_hooks.db"
+  
+  # PostgreSQL example
+  # type: "postgresql"
+  # connection_string: "postgresql://user:password@localhost/filehooks"
+  
+  # MySQL example
+  # type: "mysql"
+  # connection_string: "mysql://user:password@localhost/filehooks"
+
+# Retention settings
+retention:
+  # Keep logs for this many days
+  log_retention_days: 30
+  
+  # Keep database records for this many days
+  db_retention_days: 90
+  
+  # Maximum log file size in MB
+  max_log_size_mb: 100
+  
+  # Number of log files to keep
+  max_log_files: 5
